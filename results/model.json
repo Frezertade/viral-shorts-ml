@@ -1,0 +1,41 @@
+{
+  "version": "0.1.0",
+  "features": [
+    "hook_power",
+    "curiosity_gap",
+    "emotional_intensity",
+    "specificity",
+    "novelty",
+    "niche_match",
+    "brevity",
+    "cta_strength",
+    "visual_density",
+    "shareability",
+    "retention_loops",
+    "authority_signal",
+    "title_length_fit",
+    "script_length_fit"
+  ],
+  "intercept": 0.19979885598203087,
+  "weights": {
+    "hook_power": 0.1357631301784431,
+    "curiosity_gap": 0.12876761213654805,
+    "emotional_intensity": 0.0,
+    "specificity": 0.09547043037416421,
+    "novelty": 0.04982037308748655,
+    "niche_match": 0.08778668626780331,
+    "brevity": 0.07833608283993554,
+    "cta_strength": 0.006211134654245538,
+    "visual_density": 0.02617355503781268,
+    "shareability": 0.07118913284335612,
+    "retention_loops": 0.0946931163156383,
+    "authority_signal": 0.0349357079549754,
+    "title_length_fit": 0.002706015307094985,
+    "script_length_fit": 0.00013903644590001585
+  },
+  "metrics": {
+    "synthetic_mae": 0.02756572325383162,
+    "synthetic_rmse": 0.03510356285848203
+  },
+  "note": "Trained on weak synthetic labels; replace with real YouTube Analytics outcomes."
+}
