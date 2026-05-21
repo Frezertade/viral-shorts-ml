@@ -49,8 +49,8 @@ DEFAULT_SETTINGS: dict[str, Any] = {
         "dashboard_port": 8095,
     },
     "comfyui": {
-        "mode": "local",
-        "host": "http://127.0.0.1:8188",
+        "mode": os.environ.get("COMFYUI_MODE", "local"),
+        "host": os.environ.get("COMFYUI_BASE_URL", "http://127.0.0.1:8188"),
         "enabled": True,
         "default_image_workflow": "",
         "default_video_workflow": "",
@@ -97,6 +97,12 @@ def load_settings() -> dict[str, Any]:
                 out.setdefault(k, v)
         return out
     merged = merge(existing, DEFAULT_SETTINGS)
+    # Environment variables win in serverless/prod so the deployed app can be
+    # wired to an external ComfyUI host even if /tmp has an older settings.json.
+    if os.environ.get("COMFYUI_BASE_URL"):
+        merged.setdefault("comfyui", {})["host"] = os.environ["COMFYUI_BASE_URL"].rstrip("/")
+    if os.environ.get("COMFYUI_MODE"):
+        merged.setdefault("comfyui", {})["mode"] = os.environ["COMFYUI_MODE"]
     if merged != existing:
         SETTINGS_PATH.write_text(json.dumps(merged, indent=2))
     return merged
