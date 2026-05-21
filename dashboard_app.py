@@ -112,6 +112,14 @@ def save_settings(settings: dict[str, Any]) -> None:
     SETTINGS_PATH.write_text(json.dumps(settings, indent=2, ensure_ascii=False))
 
 
+def comfy_auth() -> tuple[str, str] | None:
+    user = os.environ.get("COMFYUI_AUTH_USER")
+    password = os.environ.get("COMFYUI_AUTH_PASSWORD")
+    if user and password:
+        return (user, password)
+    return None
+
+
 def db() -> sqlite3.Connection:
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
@@ -321,7 +329,7 @@ def health() -> dict[str, Any]:
     comfy_host = settings["comfyui"]["host"].rstrip("/")
     comfy = {"reachable": False, "host": comfy_host}
     try:
-        r = requests.get(f"{comfy_host}/system_stats", timeout=2)
+        r = requests.get(f"{comfy_host}/system_stats", timeout=2, auth=comfy_auth())
         comfy = {"reachable": r.ok, "host": comfy_host, "status_code": r.status_code, "stats": r.json() if r.ok else None}
     except Exception as e:
         comfy["error"] = str(e)
@@ -477,7 +485,7 @@ def comfy_job(payload: dict[str, Any]) -> dict[str, Any]:
         raise HTTPException(400, "workflow must be API-format JSON object")
     host = settings["comfyui"]["host"].rstrip("/")
     try:
-        r = requests.post(f"{host}/prompt", json={"prompt": workflow}, timeout=10)
+        r = requests.post(f"{host}/prompt", json={"prompt": workflow}, timeout=10, auth=comfy_auth())
         r.raise_for_status()
         data = r.json()
     except Exception as e:
