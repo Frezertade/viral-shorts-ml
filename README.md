@@ -15,12 +15,24 @@ This is not a claim that virality is solved. It is a reproducible baseline and p
 
 ## Quick start
 
+**Live demo:** https://viral-shorts-ml.vercel.app
+
 ```bash
 cd /root/viral-shorts-ml
 python3 src/viral_shorts_model.py train --out results/model.json
 python3 src/viral_shorts_model.py generate --model results/model.json --niche "Ethiopian mezmur gospel" --count 5
 python3 src/viral_shorts_model.py generate --model results/model.json --niche "AI business automation" --count 5 --json results/ai_business_ideas.json
 ```
+
+## Local dashboard
+
+```bash
+cd /root/viral-shorts-ml
+python3 -m pip install --break-system-packages -r requirements.txt
+python3 -m uvicorn dashboard_app:app --host 127.0.0.1 --port 8095
+```
+
+Open `http://127.0.0.1:8095`.
 
 ## Project structure
 
